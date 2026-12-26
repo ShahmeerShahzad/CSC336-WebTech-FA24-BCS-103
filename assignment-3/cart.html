@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart &amp; Checkout - PriceOye Clone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="po-header sticky-top">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="d-flex align-items-center justify-content-between py-2 gap-2 gap-md-3">
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="text-decoration-none fw-bold text-white fs-3">Price<span class="text-warning">Oye</span></a>
+        </div>
+        <div class="d-flex align-items-center gap-3 text-white">
+          <a href="index.html" class="text-white text-decoration-none d-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left fs-5"></i>
+            <span class="small fw-semibold">Continue Shopping</span>
+          </a>
+          <a href="cart.html" class="text-white text-decoration-none position-relative ms-2" aria-label="Shopping Cart">
+            <i class="bi bi-cart3 fs-4"></i>
+            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <nav class="bg-light py-2 border-bottom">
+    <div class="container-fluid px-3 px-lg-5">
+      <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Shopping Cart &amp; Checkout</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- CART & CHECKOUT SECTION -->
+  <main class="py-4">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="row g-4">
+
+        <!-- LEFT COLUMN: Cart Items -->
+        <div class="col-12 col-lg-7">
+          <div class="bg-white p-3 p-md-4 rounded-3 shadow-sm">
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-2">
+              <h1 class="h4 fw-bold mb-0"><i class="bi bi-cart3 text-primary me-2"></i>Your Shopping Cart</h1>
+              <button type="button" id="clear-cart-btn" class="btn btn-outline-danger btn-sm d-none">
+                <i class="bi bi-trash3 me-1"></i> Clear Cart
+              </button>
+            </div>
+
+            <!-- Cart items rendered dynamically with JS map()/filter()/reduce() -->
+            <div id="cart-items-container"></div>
+
+            <!-- Order Summary Footer -->
+            <div class="mt-3 pt-3 border-top bg-light p-3 rounded-3">
+              <div class="d-flex justify-content-between mb-1 small text-secondary">
+                <span>Total Items</span>
+                <span id="summary-item-count" class="fw-semibold text-dark">0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-1 small text-secondary">
+                <span>Delivery Charges</span>
+                <span class="text-success fw-semibold">Free</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-baseline mt-2 pt-2 border-top">
+                <span class="fw-bold fs-5">Running Total</span>
+                <span id="summary-total" class="fw-bold fs-4 text-primary">Rs 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Checkout Form with Regex Validation -->
+        <div class="col-12 col-lg-5">
+          <div class="bg-white p-3 p-md-4 rounded-3 shadow-sm">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-3">
+              <i class="bi bi-bag-check text-primary me-2"></i>Checkout Details
+            </h2>
+
+            <form id="checkout-form" novalidate>
+              <div class="mb-3">
+                <label for="customer-name" class="form-label fw-semibold small">Full Name</label>
+                <input type="text" id="customer-name" class="form-control" placeholder="e.g., Ali Ahmed">
+                <div id="name-error" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="customer-email" class="form-label fw-semibold small">Email Address</label>
+                <input type="email" id="customer-email" class="form-control" placeholder="e.g., ali@example.com">
+                <div id="email-error" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="customer-phone" class="form-label fw-semibold small">Phone Number (Pakistan)</label>
+                <input type="tel" id="customer-phone" class="form-control" placeholder="e.g., 03001234567">
+                <div id="phone-error" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="customer-address" class="form-label fw-semibold small">Delivery Address</label>
+                <textarea id="customer-address" class="form-control" rows="3" placeholder="House #, Street, Area, City"></textarea>
+                <div id="address-error" class="invalid-feedback"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm">
+                <i class="bi bi-check-circle me-1"></i> Place Order
+              </button>
+
+              <div id="order-alert" class="d-none" role="alert"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <a href="index.html" class="text-decoration-none"><span class="fw-bold text-white fs-3">Price<span class="text-warning">Oye</span></span></a>
+          <p class="text-light-50 small mt-2">Pakistan's leading online shopping platform offering lowest prices on original mobiles, accessories, and electronics with official warranty.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h5 class="h6 fw-bold mb-3 text-warning">Customer Care</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="#" class="text-light-50 text-decoration-none">Help Center</a></li>
+            <li class="mb-2"><a href="#" class="text-light-50 text-decoration-none">How to Buy</a></li>
+            <li class="mb-2"><a href="#" class="text-light-50 text-decoration-none">Track Your Order</a></li>
+            <li class="mb-2"><a href="#" class="text-light-50 text-decoration-none">Returns &amp; Refunds</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5 class="h6 fw-bold mb-3 text-warning">Quick Links</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html" class="text-light-50 text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="product.html?id=1" class="text-light-50 text-decoration-none">Featured Product</a></li>
+            <li class="mb-2"><a href="cart.html" class="text-light-50 text-decoration-none">Shopping Cart &amp; Checkout</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5 class="h6 fw-bold mb-3 text-warning">Connect With Us</h5>
+          <div class="d-flex gap-3 fs-5 mb-3">
+            <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-twitter-x"></i></a>
+          </div>
+          <p class="small text-light-50">100% Safe &amp; Secure Payments</p>
+        </div>
+      </div>
+      <hr class="border-secondary my-3">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-light-50">
+        <p class="mb-1 mb-sm-0">&copy; 2026 PriceOye Clone. Built for Academic Web Development Assignment 3.</p>
+        <p class="mb-0">Bootstrap 5, ES6+ JavaScript, Fetch API &amp; Regex Validation</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
