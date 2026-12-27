@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drill 2 - Live Search</title>
+</head>
+<body>
+  <h2>Live Product Search</h2>
+  <input type="text" id="search" placeholder="Search products...">
+  <ul id="list"></ul>
+
+  <script>
+    const products = [
+      "KM-6330 3 In 1 Grooming Kit",
+      "Audionic Airbud 55 TWS Wireless",
+      "Redmi Watch 3 Active Bluetooth",
+      "Infinix Note 40 Pro Smartphone",
+      "Romoss 20000mAh Fast Power Bank",
+      "Sony WH-CH520 Wireless Headphones",
+      "JBL GO 3 Portable Bluetooth Speaker",
+      "Anker 20W PD Fast Wall Charger",
+      "Samsung Galaxy Buds FE",
+      "Baseus 65W GaN Laptop Charger"
+    ];
+
+    const search = document.getElementById("search");
+    const list = document.getElementById("list");
+
+    function render(items) {
+      list.innerHTML = items.length
+        ? items.map((name) => `<li>${name}</li>`).join("")
+        : "<li>No matching products found.</li>";
+    }
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      const filtered = products.filter((name) =>
+        name.toLowerCase().includes(query)
+      );
+      render(filtered);
+    });
+
+    render(products);
+  </script>
+</body>
+</html>

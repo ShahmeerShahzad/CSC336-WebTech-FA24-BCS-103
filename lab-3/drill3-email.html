@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drill 3 - Email Validator</title>
+  <style>
+    .valid { color: green; }
+    .invalid { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Email Validator</h2>
+  <input type="email" id="email" placeholder="name@example.com">
+  <p id="message"></p>
+
+  <script>
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const emailInput = document.getElementById("email");
+    const message = document.getElementById("message");
+
+    emailInput.addEventListener("input", () => {
+      const value = emailInput.value.trim();
+
+      if (value === "") {
+        message.textContent = "";
+        message.className = "";
+        return;
+      }
+
+      if (emailRegex.test(value)) {
+        message.textContent = "✓ Valid email address";
+        message.className = "valid";
+      } else {
+        message.textContent = "✗ Invalid email format";
+        message.className = "invalid";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drill 1 - Quantity Stepper</title>
+</head>
+<body>
+  <h2>Quantity Stepper</h2>
+  <button id="dec-btn" disabled>−</button>
+  <span id="qty">1</span>
+  <button id="inc-btn">+</button>
+
+  <script>
+    let quantity = 1;
+
+    const qtySpan = document.getElementById("qty");
+    const incBtn = document.getElementById("inc-btn");
+    const decBtn = document.getElementById("dec-btn");
+
+    incBtn.addEventListener("click", () => {
+      quantity++;
+      qtySpan.textContent = quantity;
+      decBtn.disabled = false;
+    });
+
+    decBtn.addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity--;
+        qtySpan.textContent = quantity;
+        decBtn.disabled = quantity === 1;
+      }
+    });
+  </script>
+</body>
+</html>
