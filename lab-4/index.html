@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 4 - Products from API</title>
+</head>
+<body>
+  <h2>Products</h2>
+  <p id="status">Loading...</p>
+  <ul id="product-list"></ul>
+
+  <script>
+    const status = document.getElementById("status");
+    const list = document.getElementById("product-list");
+
+    fetch("http://localhost:3000/api/products")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch products");
+        return res.json();
+      })
+      .then((products) => {
+        status.textContent = `Loaded ${products.length} products.`;
+        list.innerHTML = products
+          .map((p) => `<li>${p.name} — Rs ${p.price.toLocaleString("en-PK")}</li>`)
+          .join("");
+      })
+      .catch((err) => {
+        status.textContent = "Error: Make sure server.js is running on port 3000.";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
