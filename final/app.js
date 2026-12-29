@@ -19,6 +19,22 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Routes
 app.use('/', productRoutes);
 
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+  res.status(404).render('404', {
+    title: 'Page Not Found - PriceOye Clone',
+    message: 'Page not found'
+  });
+});
+
+// Error-handling middleware (must have 4 parameters and be registered last)
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(500).render('500', {
+    title: 'Server Error - PriceOye Clone'
+  });
+});
+
 async function startServer() {
   if (!MONGO_URI) {
     console.error('MongoDB connection failed: MONGO_URI is not set in .env');

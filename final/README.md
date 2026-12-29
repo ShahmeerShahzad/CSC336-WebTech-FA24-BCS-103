@@ -29,8 +29,9 @@
    ```
 
 ## Routes
-- `GET /` — Renders the home page (`views/index.ejs`)
-- `GET /products/:id` — Renders the product detail page (`views/product.ejs`)
+- `GET /` — Loads all products with `Product.find()` and renders `views/index.ejs`
+- `GET /products/:id` — Loads one product with `Product.findById()` and renders `views/product.ejs` (or 404 `"Product not found"` for invalid/missing IDs)
+- `*` (catch-all) — Renders styled 404 page for unknown URLs
 
 ## Files Added / Changed
 ### Task 1 - Express server and EJS views
@@ -52,6 +53,15 @@
 - `seed.js` (new) — Idempotent seed script that clears existing products and inserts exactly `P = 11` PriceOye products
 - `app.js` (updated) — Connects to MongoDB via `MONGO_URI` from `.env`, prints `"Connected to MongoDB"` on success, exits on failure
 - `README.md` (updated) — Documented Task 2 files and seed step
+
+### Task 3 - Show products from the database
+- `routes/productRoutes.js` (updated) — Queries MongoDB via `Product.find()` and `Product.findById()`; validates ObjectId and renders 404 `"Product not found"`
+- `views/index.ejs` (updated) — Removed hard-coded cards; loops over DB products, links to `/products/:id`, displays prices with 2 decimals, shows `"No products available"` when empty
+- `views/product.ejs` (updated) — Shows dynamic name, price (2 decimals), category, description, and `"In stock"` / `"Out of stock"` status
+- `views/404.ejs` (new) — Styled 404 page using shared header and footer partials
+- `views/500.ejs` (new) — Generic styled 500 error page without technical details
+- `app.js` (updated) — Added catch-all 404 handler and 4-parameter 500 error-handling middleware
+- `README.md` (updated) — Documented Task 3 files and routes
 
 ## AI Tools Used
 - Gemini
