@@ -4,15 +4,82 @@ const Product = require('../models/Product');
 
 const router = express.Router();
 
-// Personal number from FA24-BCS-103:
-// N = 3, Q = (N mod 5) + 3 = 6
+// Personal numbers from FA24-BCS-103:
+// N = 3, Q = (N mod 5) + 3 = 6, T = N x 100 = 300
 const MAX_QTY_PER_ITEM = 6;
+const FREE_SHIPPING_THRESHOLD = 300;
+const SHIPPING_COST = 200;
 
 // Helper to safely redirect back to the previous page
 function redirectBack(req, res) {
   const referer = req.get('Referer');
   return res.redirect(referer || '/');
 }
+
+// GET /cart - Load cart products with one $in query and compute totals on server
+router.get('/', async (req, res, next) => {
+  try {
+    const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+
+    if (cart.length === 0) {
+      return res.render('cart', {
+        title: 'Shopping Cart - PriceOye Clone',
+        items: [],
+        subtotal: 0,
+        shipping: 0,
+        isFreeShipping: false,
+        grandTotal: 0,
+        amountForFreeShipping: FREE_SHIPPING_THRESHOLD,
+        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+        maxQtyPerItem: MAX_QTY_PER_ITEM
+      });
+    }
+
+    // One database query using $in
+    const productIds = cart
+      .map((item) => item.productId)
+      .filter((id) => mongoose.Types.ObjectId.isValid(id));
+
+    const products = await Product.find({ _id: { $in: productIds } });
+    const productMap = new Map(products.map((p) => [p._id.toString(), p]));
+
+    // Build cart item rows with server-calculated line totals
+    const items = cart
+      .map((entry) => {
+        const product = productMap.get(entry.productId);
+        if (!product) return null;
+        return {
+          product,
+          qty: entry.qty,
+          lineTotal: product.price * entry.qty
+        };
+      })
+      .filter(Boolean);
+
+    // Server-side totals using array methods
+    const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+    const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+    const shipping = items.length === 0 || isFreeShipping ? 0 : SHIPPING_COST;
+    const grandTotal = subtotal + shipping;
+    const amountForFreeShipping = isFreeShipping
+      ? 0
+      : FREE_SHIPPING_THRESHOLD - subtotal;
+
+    res.render('cart', {
+      title: 'Shopping Cart - PriceOye Clone',
+      items,
+      subtotal,
+      shipping,
+      isFreeShipping,
+      grandTotal,
+      amountForFreeShipping,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      maxQtyPerItem: MAX_QTY_PER_ITEM
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // POST /cart/add/:id - Add a product (with optional qty) to the session cart
 router.post('/add/:id', async (req, res, next) => {

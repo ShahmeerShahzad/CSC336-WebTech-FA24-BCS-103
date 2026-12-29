@@ -31,6 +31,7 @@
 ## Routes
 - `GET /` — Loads all products with `Product.find()` and renders `views/index.ejs`
 - `GET /products/:id` — Loads one product with `Product.findById()` and renders `views/product.ejs` (or 404 `"Product not found"` for invalid/missing IDs)
+- `GET /cart` — Loads cart products with one `$in` query, computes subtotal/shipping/grand total on the server (`T = 300`), and renders `views/cart.ejs`
 - `POST /cart/add/:id` — Validates product/stock/quantity limit (`Q = 6`), stores `{ productId, qty }` in `req.session.cart`, sets flash message, and redirects back
 - `*` (catch-all) — Renders styled 404 page for unknown URLs
 
@@ -72,6 +73,11 @@
 - `views/index.ejs` (updated) — Replaced card buttons with `POST /cart/add/:id` HTML forms
 - `views/product.ejs` (updated) — Added `POST /cart/add/:id` HTML form with `qty` input
 - `README.md` (updated) — Documented Task 4 routes and files
+
+### Task 5 - Cart page
+- `routes/cartRoutes.js` (updated) — Added `GET /cart` with single `$in` MongoDB query and server-side subtotal, shipping (Rs. 200 or `"Free"` at `T = 300`), and grand total via array methods
+- `views/cart.ejs` (new) — Styled cart page with item table, order summary, `"Add Rs. X more for free shipping"` banner, and `"Your cart is empty"` state
+- `README.md` (updated) — Documented Task 5 route and files
 
 ## AI Tools Used
 - Gemini
