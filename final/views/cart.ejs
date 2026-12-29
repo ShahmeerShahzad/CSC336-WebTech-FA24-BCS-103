@@ -12,7 +12,16 @@
 
   <main class="py-4">
     <div class="container-fluid px-3 px-lg-5">
-      <h1 class="h4 fw-bold text-dark mb-3">Shopping Cart</h1>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h4 fw-bold text-dark mb-0">Shopping Cart</h1>
+        <% if (items && items.length > 0) { %>
+          <form action="/cart/clear" method="POST">
+            <button type="submit" class="btn btn-outline-danger btn-sm fw-semibold">
+              <i class="bi bi-trash3 me-1"></i> Clear cart
+            </button>
+          </form>
+        <% } %>
+      </div>
 
       <% if (!items || items.length === 0) { %>
         <div class="bg-white rounded-3 shadow-sm p-5 text-center">
@@ -32,8 +41,9 @@
                   <th style="width: 90px;">Image</th>
                   <th>Product</th>
                   <th class="text-end">Price</th>
-                  <th class="text-center">Quantity</th>
+                  <th class="text-center" style="width: 190px;">Quantity</th>
                   <th class="text-end">Line Total</th>
+                  <th class="text-center" style="width: 100px;">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -53,11 +63,38 @@
                       <a href="/products/<%= item.product._id %>" class="text-dark text-decoration-none fw-semibold">
                         <%= item.product.name %>
                       </a>
-                      <div class="small text-muted"><%= item.product.category %></div>
+                      <div class="small text-muted">
+                        <%= item.product.category %> &middot; Max <%= Math.min(maxQtyPerItem, item.product.stock) %>
+                      </div>
                     </td>
                     <td class="text-end text-nowrap">Rs <%= item.product.price.toFixed(2) %></td>
-                    <td class="text-center fw-semibold"><%= item.qty %></td>
+                    <td class="text-center">
+                      <form
+                        action="/cart/update/<%= item.product._id %>"
+                        method="POST"
+                        class="d-inline-flex align-items-center gap-1"
+                      >
+                        <input
+                          type="number"
+                          name="qty"
+                          value="<%= item.qty %>"
+                          class="form-control form-control-sm text-center"
+                          style="width: 68px;"
+                          aria-label="Quantity for <%= item.product.name %>"
+                        >
+                        <button type="submit" class="btn btn-outline-primary btn-sm fw-semibold">
+                          Update
+                        </button>
+                      </form>
+                    </td>
                     <td class="text-end fw-bold text-dark text-nowrap">Rs <%= item.lineTotal.toFixed(2) %></td>
+                    <td class="text-center">
+                      <form action="/cart/remove/<%= item.product._id %>" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm fw-semibold">
+                          Remove
+                        </button>
+                      </form>
+                    </td>
                   </tr>
                 <% }) %>
               </tbody>
