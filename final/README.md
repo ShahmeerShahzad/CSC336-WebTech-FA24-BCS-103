@@ -1,4 +1,51 @@
-# CSC336-WebTech-FA24-BCS-103
-Reference Site Name: priceoye.pk
-Reference Site URL: https://priceoye.pk/
-Reference Site Screenshot: ![Homepage](screenshot.png)
+# CSC336 Web Technologies Lab Final
+
+- **Name:** Shahmeer Shahzad
+- **Roll Number:** FA24-BCS-103
+- **Reference Site:** priceoye.pk (https://priceoye.pk/)
+
+## Personal Numbers
+- **N** (last two digits of roll number): `3` (from `FA24-BCS-103`)
+- **P** = `(N mod 5) + 8` = `(3 mod 5) + 8` = **`11`** (number of products to seed)
+- **Q** = `(N mod 5) + 3` = `(3 mod 5) + 3` = **`6`** (maximum quantity of one product in the cart)
+- **T** = `N x 100` = `3 x 100` = **`300`** (order amount in Rs. for free shipping)
+
+## How to Run
+1. Copy `.env.example` to `.env` and fill in your values:
+   - `PORT` (optional, defaults to `3000`)
+   - `MONGO_URI` (MongoDB connection string)
+   - `SESSION_SECRET` (random secret for express-session, used from Task 4)
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Seed the database (available from Task 2):
+   ```bash
+   npm run seed
+   ```
+4. Start the server:
+   ```bash
+   npm start
+   ```
+
+## Routes
+- `GET /` — Renders the home page (`views/index.ejs`)
+- `GET /products/:id` — Renders the product detail page (`views/product.ejs`)
+
+## Files Added / Changed
+### Task 1 - Express server and EJS views
+- `package.json` (new) — Project metadata, dependencies (`express`, `ejs`, `mongoose`, `dotenv`), `start` and `seed` scripts
+- `.gitignore` (new) — Ignores `node_modules/` and `.env`
+- `.env.example` (new) — Template for environment variables
+- `app.js` (new) — Express server configured with EJS and `express.static('public')`
+- `routes/productRoutes.js` (new) — Express Router handling `GET /` and `GET /products/:id`
+- `public/css/styles.css` (moved from `styles.css`) — Assignment 2 custom stylesheet
+- `public/images/screenshot.jpg` (moved from `screenshot.jpg`) — Assignment 2 reference screenshot
+- `views/partials/header.ejs` (new) — Shared PriceOye header & navigation partial
+- `views/partials/footer.ejs` (new) — Shared PriceOye footer partial
+- `views/index.ejs` (converted from `index.html`) — Home page using header/footer partials
+- `views/product.ejs` (converted from `product.html`) — Product detail page using header/footer partials
+- `README.md` (updated) — Added personal numbers, setup instructions, routes, and file list
+
+## AI Tools Used
+- Gemini

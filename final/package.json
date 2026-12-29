@@ -1,0 +1,18 @@
+{
+  "name": "priceoye-final-lab",
+  "version": "1.0.0",
+  "description": "CSC336 Web Technologies Lab Final - PriceOye Clone served with Express, EJS, and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "author": "Shahmeer Shahzad (FA24-BCS-103)",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.7"
+  }
+}
