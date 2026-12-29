@@ -38,6 +38,10 @@
 - `POST /cart/clear` — Empties the entire cart
 - `*` (catch-all) — Renders styled 404 page for unknown URLs
 
+## Custom Middleware
+- `middleware/requestLogger.js` — Prints HTTP method, URL, status code, and elapsed time in ms on response `finish` (no `morgan`)
+- `middleware/cartLocals.js` — Registered after `session`/`flash` and before routes; sets `res.locals.cartCount` and `res.locals.flash` for every EJS view
+
 ## Files Added / Changed
 ### Task 1 - Express server and EJS views
 - `package.json` (new) — Project metadata, dependencies (`express`, `ejs`, `mongoose`, `dotenv`), `start` and `seed` scripts
@@ -86,6 +90,12 @@
 - `routes/cartRoutes.js` (updated) — Added `POST /cart/update/:id`, `POST /cart/remove/:id`, `POST /cart/clear`, and safe deletion cleanup with flash message inside `GET /cart`
 - `views/cart.ejs` (updated) — Added per-row quantity input + `"Update"` button, `"Remove"` button, and `"Clear cart"` button
 - `README.md` (updated) — Documented Task 6 routes and files
+
+### Task 7 - Custom middleware
+- `middleware/requestLogger.js` (new) — Custom logger printing method, URL, status code, and response time in ms on `finish`
+- `middleware/cartLocals.js` (new) — Extracted custom middleware setting `res.locals.cartCount` and `res.locals.flash` before routes
+- `app.js` (updated) — Registered `requestLogger` first and `cartLocals` before routes
+- `README.md` (updated) — Documented custom middleware and Task 7 files
 
 ## AI Tools Used
 - Gemini
