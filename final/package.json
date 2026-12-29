@@ -10,9 +10,11 @@
   "author": "Shahmeer Shahzad (FA24-BCS-103)",
   "license": "ISC",
   "dependencies": {
+    "connect-flash": "^0.1.1",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
     "express": "^4.21.2",
+    "express-session": "^1.18.1",
     "mongoose": "^9.13.7"
   }
 }

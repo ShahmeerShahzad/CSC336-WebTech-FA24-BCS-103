@@ -14,7 +14,7 @@
 1. Copy `.env.example` to `.env` and fill in your values:
    - `PORT` (optional, defaults to `3000`)
    - `MONGO_URI` (MongoDB connection string)
-   - `SESSION_SECRET` (random secret for express-session, used from Task 4)
+   - `SESSION_SECRET` (random secret for express-session)
 2. Install dependencies:
    ```bash
    npm install
@@ -31,6 +31,7 @@
 ## Routes
 - `GET /` — Loads all products with `Product.find()` and renders `views/index.ejs`
 - `GET /products/:id` — Loads one product with `Product.findById()` and renders `views/product.ejs` (or 404 `"Product not found"` for invalid/missing IDs)
+- `POST /cart/add/:id` — Validates product/stock/quantity limit (`Q = 6`), stores `{ productId, qty }` in `req.session.cart`, sets flash message, and redirects back
 - `*` (catch-all) — Renders styled 404 page for unknown URLs
 
 ## Files Added / Changed
@@ -62,6 +63,15 @@
 - `views/500.ejs` (new) — Generic styled 500 error page without technical details
 - `app.js` (updated) — Added catch-all 404 handler and 4-parameter 500 error-handling middleware
 - `README.md` (updated) — Documented Task 3 files and routes
+
+### Task 4 - Sessions and Add to Cart
+- `package.json` (updated) — Added `express-session` and `connect-flash`
+- `routes/cartRoutes.js` (new) — Added `POST /cart/add/:id` with session cart storage, `Q = 6` & stock limit checks, flash messages, and post/redirect/get
+- `app.js` (updated) — Configured `express.urlencoded`, `express-session` (`httpOnly`, `sameSite: 'lax'`, 1 hour `maxAge`), `connect-flash`, `res.locals`, and `/cart` router
+- `views/partials/header.ejs` (updated) — Displays live `cartCount` badge and success/error flash messages
+- `views/index.ejs` (updated) — Replaced card buttons with `POST /cart/add/:id` HTML forms
+- `views/product.ejs` (updated) — Added `POST /cart/add/:id` HTML form with `qty` input
+- `README.md` (updated) — Documented Task 4 routes and files
 
 ## AI Tools Used
 - Gemini

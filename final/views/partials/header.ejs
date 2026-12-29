@@ -27,9 +27,11 @@
         <div class="d-flex align-items-center gap-3 text-white">
           <a href="#" class="text-white text-decoration-none d-none d-md-flex align-items-center gap-1"><i class="bi bi-person-circle fs-5"></i><span class="small d-none d-lg-inline">Account</span></a>
           <a href="#" class="text-white text-decoration-none d-none d-md-flex align-items-center gap-1"><i class="bi bi-truck fs-5"></i><span class="small d-none d-lg-inline">Track Order</span></a>
-          <a href="#" class="text-white text-decoration-none position-relative ms-2">
+          <a href="/cart" class="text-white text-decoration-none position-relative ms-2" aria-label="Shopping Cart">
             <i class="bi bi-cart3 fs-4"></i>
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">0</span>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+              <%= typeof cartCount !== 'undefined' ? cartCount : 0 %>
+            </span>
           </a>
         </div>
       </div>
@@ -47,3 +49,25 @@
       </div>
     </nav>
   </header>
+
+  <!-- FLASH MESSAGES -->
+  <% if (typeof flash !== 'undefined' && flash) { %>
+    <div class="container-fluid px-3 px-lg-5 mt-3">
+      <% if (flash.success && flash.success.length > 0) { %>
+        <% flash.success.forEach((msg) => { %>
+          <div class="alert alert-success alert-dismissible fade show shadow-sm mb-2" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i><%= msg %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% }) %>
+      <% } %>
+      <% if (flash.error && flash.error.length > 0) { %>
+        <% flash.error.forEach((msg) => { %>
+          <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i><%= msg %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  <% } %>
