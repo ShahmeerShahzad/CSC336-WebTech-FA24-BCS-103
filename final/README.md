@@ -19,7 +19,7 @@
    ```bash
    npm install
    ```
-3. Seed the database (available from Task 2):
+3. Seed the database (inserts 11 products; safe to re-run):
    ```bash
    npm run seed
    ```
@@ -46,6 +46,12 @@
 - `views/index.ejs` (converted from `index.html`) — Home page using header/footer partials
 - `views/product.ejs` (converted from `product.html`) — Product detail page using header/footer partials
 - `README.md` (updated) — Added personal numbers, setup instructions, routes, and file list
+
+### Task 2 - Mongoose model and seed script
+- `models/Product.js` (new) — Mongoose schema (`name`, `price`, `category`, `image`, `description`, `stock`, `timestamps`)
+- `seed.js` (new) — Idempotent seed script that clears existing products and inserts exactly `P = 11` PriceOye products
+- `app.js` (updated) — Connects to MongoDB via `MONGO_URI` from `.env`, prints `"Connected to MongoDB"` on success, exits on failure
+- `README.md` (updated) — Documented Task 2 files and seed step
 
 ## AI Tools Used
 - Gemini
